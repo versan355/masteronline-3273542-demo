@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Экран 04 · Каталог — концепт для Kwork №3273542</title>
+<meta name="description" content="Концепт-демо экрана каталога для готового мобильного приложения: поиск, фильтры, карточка услуги, состояния и передача программисту.">
+<meta name="theme-color" content="#f3f3ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Crect width='14' height='14' rx='4' fill='%2311151b'/%3E%3Crect x='3' y='3' width='3.4' height='3.4' rx='1' fill='%23fbfbf7'/%3E%3Crect x='7.6' y='3' width='3.4' height='3.4' rx='1' fill='%23fbfbf7' opacity='.55'/%3E%3Crect x='3' y='7.6' width='3.4' height='3.4' rx='1' fill='%23fbfbf7' opacity='.55'/%3E%3Crect x='7.6' y='7.6' width='3.4' height='3.4' rx='1' fill='%23fbfbf7'/%3E%3C/svg%3E">
+<style>
+/* локальные шрифты — без обращений к сторонним серверам */
+{{fonts}}
+:root{
+  --paper:#f3f3ee; --paper2:#fbfbf7; --ink:#11151b; --ink2:#2a3038;
+  --muted:#6b7078; --line:#dbdbd2; --accent:#2b4bf2; --accent-soft:#e9ecff;
+  --warn:#a4661a; --warn-soft:#fdf1dc; --ok:#1a7f5a; --ok-soft:#eaf5ee;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{left:8px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--paper);background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:var(--ink);color:var(--paper2);display:grid;place-items:center}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.order-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:88px 88px;opacity:.6;-webkit-mask-image:radial-gradient(120% 88% at 55% 0%,#000 18%,transparent 76%);mask-image:radial-gradient(120% 88% at 55% 0%,#000 18%,transparent 76%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding:56px 0 64px}
+.hero-copy,.hero-art{min-width:0}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow .n{color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(34px,4.4vw,58px);line-height:1.03;letter-spacing:-.038em;font-weight:800;margin:16px 0 18px;max-width:16ch}
+.w{display:inline-block;overflow:hidden;vertical-align:top}
+.w>span{display:inline-block}
+.lede{font-size:17px;line-height:1.55;color:var(--ink2);max-width:46ch;margin-bottom:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted);margin-bottom:26px}
+.meta b{color:var(--ink);font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:12px;font-family:var(--sans);font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .18s var(--ease),background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
+.btn .ic{font-size:17px}
+.btn--primary{background:var(--ink);color:var(--paper2)}
+.btn--primary:hover{transform:translateY(-2px)}
+.btn--ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn--ghost:hover{border-color:var(--ink)}
+.hero-art{position:relative;display:grid;place-items:center;min-height:0;perspective:1400px}
+.phone-stage{position:relative;display:inline-block;line-height:0}
+.hero-phone{transform-style:preserve-3d;will-change:transform}
+.callout{position:absolute;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink2);background:var(--paper2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap;z-index:3}
+.callout b{color:var(--accent)}
+.callout .wire{position:absolute;top:50%;height:1px;background:var(--ink);opacity:.34}
+.callout--a{top:52px;left:calc(100% + 14px)}
+.callout--a .wire{right:100%;width:20px}
+.callout--b{top:42%;right:calc(100% + 14px)}
+.callout--b .wire{left:100%;width:20px}
+.callout--c{bottom:104px;right:calc(100% + 14px)}
+.callout--c .wire{left:100%;width:20px}
+
+/* ---------- sections ---------- */
+.sec{padding:74px 0;border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:76px}
+.sec-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:end;margin-bottom:38px}
+.sec-head h2{font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin-top:10px}
+.sec-head p{color:var(--muted);font-size:15px;max-width:52ch;justify-self:end;align-self:end}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.block{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.block .num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:700}
+.block h3{font-size:17px;letter-spacing:-.015em;margin:8px 0 8px;font-weight:800}
+.block p{color:var(--muted);font-size:14px;line-height:1.55}
+
+/* ---------- screens strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+.strip figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.strip figcaption{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.strip figcaption b{color:var(--ink);font-weight:700}
+.strip .new{background:var(--accent);color:#fff;border-radius:5px;padding:2px 6px;font-size:9px;letter-spacing:.1em}
+.strip figure{position:relative}
+
+/* ---------- system ---------- */
+.sys{display:grid;grid-template-columns:1.05fr 1fr .95fr;gap:20px}
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.panel h3{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-weight:700}
+.sw{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.sw:first-of-type{border-top:0}
+.sw i{width:28px;height:28px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px rgba(17,21,27,.12)}
+.sw span{font-size:13px;font-weight:600}
+.sw code{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.ts{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.ts:first-of-type{border-top:0}
+.ts span{font-weight:700;letter-spacing:-.02em}
+.ts small{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.spec-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.spec-row:first-of-type{border-top:0}
+.spec-row b{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--ink2);text-align:right}
+
+/* ---------- states ---------- */
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.demo{display:flex;flex-direction:column;gap:14px}
+.demo .note{font-size:12.5px;color:var(--muted);line-height:1.5}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn-s{height:40px;padding:0 16px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid transparent;display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.btn-s--p{background:var(--ink);color:var(--paper2)}
+.btn-s--p:hover{background:#000}
+.btn-s--h{background:#000;color:#fff}
+.btn-s--g{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn-s--d{background:#e9e9e2;color:#a3a8ae;cursor:not-allowed}
+.field{height:48px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;color:var(--muted)}
+.field .ic{font-size:18px;color:var(--ink2)}
+.field--focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(43,75,242,.14)}
+.field--fill{color:var(--ink);font-weight:600}
+.field--err{border-color:#c4453a;box-shadow:0 0 0 4px rgba(196,69,58,.12)}
+.err{font-size:12px;color:#c4453a;display:flex;align-items:center;gap:6px}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chip-s{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.chip-s--on{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
+.chip-s--d{color:#a9adb3;border-color:#e6e6df;background:#f4f4ef}
+.mini-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center}
+.mini-card .tile{width:38px;height:38px;border-radius:10px;font-size:19px}
+.mini-card h4{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.mini-card p{font-size:11.5px;color:var(--muted);margin-top:2px}
+.mini-card--press{transform:scale(.985);box-shadow:inset 0 0 0 2px rgba(17,21,27,.06)}
+.skel{background:#ecece5;border-radius:14px;padding:14px;display:grid;grid-template-columns:38px 1fr;gap:10px}
+.skel .b{background:#e0e0d8;border-radius:6px}
+.skel .b1{width:38px;height:38px;border-radius:10px}
+.skel .b2{height:11px;width:70%;margin-bottom:7px}
+.skel .b3{height:9px;width:45%}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center}
+.empty .ic{font-size:28px;margin:0 auto 10px;color:var(--muted);display:flex;width:28px}
+.empty h4{font-size:13.5px;font-weight:800}
+.empty p{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.seg{display:inline-flex;background:#ecece5;border-radius:11px;padding:3px;gap:2px}
+.seg b,.seg span{font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px}
+.seg b{background:#fff;box-shadow:0 1px 2px rgba(17,21,27,.08)}
+.seg span{color:var(--muted)}
+
+/* ---------- handoff ---------- */
+.hand{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14px;color:var(--ink2);align-items:start}
+.list .ic{font-size:19px;color:var(--ok);margin-top:1px}
+.limits{background:var(--ink);color:#e9ecf3;border-radius:18px;padding:24px}
+.limits h3{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9aa3b2;margin-bottom:14px;font-weight:700}
+.limits p{font-size:13.5px;line-height:1.6;color:#c9cfda;margin-bottom:12px}
+.limits p:last-child{margin-bottom:0}
+.limits b{color:#fff}
+
+/* ---------- footer ---------- */
+footer{padding:40px 0 56px}
+.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+.foot p{font-size:12.5px;color:var(--muted);line-height:1.6;max-width:56ch}
+.foot .sig{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+
+/* ---------- phone ---------- */
+.phone{--s:1;position:relative;width:calc(412px * var(--s));height:calc(866px * var(--s));background:#0b0f15;border-radius:calc(56px * var(--s));box-shadow:0 44px 80px -34px rgba(17,21,27,.5),0 0 0 1px rgba(17,21,27,.35),inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone .frame{position:absolute;left:calc(11px * var(--s));top:calc(11px * var(--s));width:390px;height:844px;transform:scale(var(--s));transform-origin:top left;border-radius:43px;overflow:hidden;background:var(--paper2);display:flex;flex-direction:column}
+.phone .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:118px;height:30px;background:#0b0f15;border-radius:0 0 16px 16px;z-index:20}
+.phone--hero{--s:.82}
+.phone--mini{--s:.62}
+.ic{display:inline-flex;line-height:0}
+.ic svg{width:1em;height:1em;display:block}
+.sb{flex:none;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.sb .right{display:flex;align-items:center;gap:7px;font-size:15px}
+.scr{flex:1;display:flex;flex-direction:column;min-height:0}
+.sh{display:flex;align-items:flex-start;gap:12px;padding:10px 24px 0}
+.sh .grow{flex:1;min-width:0}
+.sh .mono{font-size:10px;letter-spacing:.12em;margin-bottom:6px;display:block}
+.sh h3{font-size:25px;line-height:1.12;letter-spacing:-.032em;font-weight:800}
+.icon-btn{position:relative;flex:none;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:20px;color:var(--ink)}
+.icon-btn .dot{position:absolute;top:11px;right:11px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #fff}
+.pad{padding-inline:24px}
+.search{height:52px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14px;color:var(--muted);font-weight:600}
+.search .ic{font-size:19px;color:var(--ink2)}
+.search .kbd{margin-left:auto;font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.chips{display:flex;gap:8px;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 84%,transparent);mask-image:linear-gradient(to right,#000 84%,transparent)}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.chip .n{font-family:var(--mono);font-size:9.5px;color:var(--muted);font-weight:500}
+.chip--on{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
+.chip--on .n{color:#9fb0ff}
+.cards{display:flex;flex-direction:column;gap:12px}
+.list{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.cards--cut{flex:1;min-height:0;overflow:hidden}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:46px 1fr;gap:12px;box-shadow:0 1px 0 rgba(17,21,27,.03)}
+.tile{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:23px}
+.tile--ok{background:var(--ok-soft);color:var(--ok)}
+.tile--warn{background:var(--warn-soft);color:var(--warn)}
+.card h4{font-size:14px;line-height:1.28;letter-spacing:-.012em;font-weight:800;padding-right:52px}
+.card .who{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:4px;font-weight:600}
+.card .who .star{display:inline-flex;align-items:center;gap:3px;color:var(--ink);font-weight:800;font-size:11px}
+.card .who .star .ic{font-size:12px}
+.card .price{display:flex;align-items:center;gap:8px;margin-top:10px}
+.card .price b{font-size:13px;font-weight:800;letter-spacing:-.01em}
+.card .price .t{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted)}
+.card .price .t .ic{font-size:13px}
+.badge{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:4px 6px;border-radius:5px;background:var(--warn-soft);color:var(--warn)}
+.badge--ok{background:var(--ok-soft);color:var(--ok)}
+.tabbar{margin-top:auto;flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding:9px 6px 20px}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#9aa0a8;letter-spacing:.01em}
+.tab .ic{font-size:22px}
+.tab--on{color:var(--ink)}
+.tab--on::before{content:"";position:absolute;top:-10px;width:20px;height:2px;border-radius:2px;background:var(--accent)}
+
+/* screen-specific */
+.hero-card{background:var(--ink);color:var(--paper2);border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.hero-card .mono{color:#9aa3b2;font-size:9.5px;letter-spacing:.14em;display:block;margin-bottom:8px}
+.hero-card h4{font-size:20px;line-height:1.2;letter-spacing:-.025em;font-weight:800;max-width:13ch}
+.hero-card p{font-size:11.5px;color:#b9c1cd;margin-top:8px;max-width:22ch;line-height:1.5}
+.hero-card .btn-hero{margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:10px;background:var(--paper2);color:var(--ink);font-size:12px;font-weight:800}
+.hero-card .glow{display:none}
+.hero-card .arc{position:absolute;right:-48px;top:-56px;width:158px;height:158px;border:1px solid rgba(255,255,255,.22);border-radius:50%}
+.hero-card .arc::after{content:"";position:absolute;inset:27px;border:1px solid rgba(255,255,255,.14);border-radius:50%}
+.hero-card .arc::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--accent)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.quad .tile{width:34px;height:34px;border-radius:10px;font-size:17px}
+.quad span{font-size:11.5px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.prog{height:6px;border-radius:99px;background:#ecece5;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.prog i.acc{background:var(--accent)}
+.order{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.order .top{display:flex;align-items:center;gap:10px}
+.order h4{font-size:13.5px;font-weight:800;letter-spacing:-.012em;flex:1}
+.order .st{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:4px 6px;border-radius:5px;background:var(--accent-soft);color:#2b3fc4;white-space:nowrap}
+.order .st--ok{background:var(--ok-soft);color:var(--ok)}
+.order .m{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+.order .foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:10.5px;color:var(--muted);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:#fff;padding:12px 8px;text-align:center}
+.stats b{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:9.5px;color:var(--muted);font-weight:600}
+.rows{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700}
+.row-item:first-child{border-top:0}
+.row-item .ic{font-size:19px;color:var(--ink2)}
+.row-item .ic--lead{width:30px;height:30px;border-radius:9px;background:#f1f1ea;color:var(--ink);display:grid;place-items:center;font-size:16px}
+.row-item .v{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600}
+.row-item .chev{font-size:16px;color:#b6bac0}
+.verify{display:flex;align-items:center;gap:8px;background:var(--ok-soft);color:#146c4c;border-radius:12px;padding:10px 12px;font-size:11.5px;font-weight:700}
+.verify .ic{font-size:17px}
+.segment{display:flex;background:#ecece5;border-radius:12px;padding:3px;gap:2px}
+.segment b,.segment span{flex:1;text-align:center;font-size:11.5px;font-weight:700;padding:7px 0;border-radius:9px}
+.segment b{background:#fff;box-shadow:0 1px 2px rgba(17,21,27,.08)}
+.segment span{color:var(--muted)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .callout{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:40px}
+  .phone--hero{--s:.78}
+  .hero-art{min-height:0}
+  .hero h1{max-width:20ch}
+  .sys{grid-template-columns:1fr 1fr}
+  .states{grid-template-columns:1fr 1fr}
+  .hand{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr;gap:14px}
+  .sec-head p{justify-self:start}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  .sys,.states{grid-template-columns:1fr}
+  .sec{padding:52px 0}
+  .foot{grid-template-columns:1fr}
+  .foot .sig{text-align:left}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .strip{grid-template-columns:1fr;gap:34px}
+  .phone--hero{--s:.84}
+  .phone--mini{--s:.84}
+  .hero .wrap{padding:28px 0 44px}
+  .lede{font-size:16px}
+  .meta{gap:6px 16px;font-size:12px}
+  .order-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#main">
+      <span class="mark"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect width="6" height="6" rx="1.4"/><rect x="8" width="6" height="6" rx="1.4" opacity=".5"/><rect y="8" width="6" height="6" rx="1.4" opacity=".5"/><rect x="8" y="8" width="6" height="6" rx="1.4"/></svg></span>
+      Экран 04 · Каталог
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#screen">Экран</a>
+      <a href="#system">Система</a>
+      <a href="#states">Состояния</a>
+      <a href="#handoff">Передача</a>
+    </nav>
+    <span class="order-tag">Kwork №3273542</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="screen">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="n">04 / 04</span> Концепт-демо · Каталог</div>
+        <h1 aria-label="Каталог: исполнитель за три касания">
+          <span class="w" aria-hidden="true"><span>Каталог:</span></span>
+          <span class="w" aria-hidden="true"><span>исполнитель</span></span>
+          <span class="w" aria-hidden="true"><span>за</span></span>
+          <span class="w" aria-hidden="true"><span>три</span></span>
+          <span class="w" aria-hidden="true"><span>касания</span></span>
+        </h1>
+        <p class="lede">Четвёртый экран к заказу на Kwork: поиск, быстрые фильтры и карточка услуги в той же системе, что первые три экрана. Всё, что видно на телефоне, описано ниже — до состояний и передачи программисту.</p>
+        <div class="meta">
+          <span><b>390 × 844</b> iPhone 14</span>
+          <span><b>8 pt</b> сетка и шаг</span>
+          <span><b>44 px</b> цель нажатия</span>
+          <span><b>2</b> темы — светлая и тёмная</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn--primary" href="#states">Смотреть состояния <span class="ic">{{icon:alt-arrow-right-linear}}</span></a>
+          <a class="btn btn--ghost" href="#system">Токены и типографика</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="phone-stage">
+          <div class="hero-phone">
+            <div class="phone phone--hero">
+              <div class="notch"></div>
+              <div class="frame">
+                <div class="sb"><span>9:41</span><span class="right"><span class="ic">{{icon:wi-fi-linear}}</span><span class="ic">{{icon:battery-charge-minimalistic-linear}}</span></span></div>
+                <div class="scr">
+                  <div class="sh">
+                    <div class="grow">
+                      <span class="mono">Каталог · 128 исполнителей</span>
+                      <h3>Что нужно сделать?</h3>
+                    </div>
+                    <span class="icon-btn" aria-hidden="true"><span class="dot"></span><span class="ic">{{icon:bell-linear}}</span></span>
+                  </div>
+                  <div class="pad" style="margin-top:16px">
+                    <div class="search"><span class="ic">{{icon:magnifer-linear}}</span>Лендинг, бот, тексты…<span class="kbd">⌘K</span></div>
+                  </div>
+                  <div class="pad" style="margin-top:12px">
+                    <div class="chips">
+                      <span class="chip chip--on">Все <span class="n">128</span></span>
+                      <span class="chip">Дизайн <span class="n">41</span></span>
+                      <span class="chip">Сайты <span class="n">36</span></span>
+                      <span class="chip">Боты <span class="n">22</span></span>
+                      <span class="chip">Тексты</span>
+                    </div>
+                  </div>
+                  <div class="pad" style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;margin-bottom:10px">
+                    <span style="font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-family:var(--mono);color:var(--muted)">Сначала популярные</span>
+                    <span class="icon-btn" style="width:32px;height:32px;border-radius:10px;font-size:16px" aria-hidden="true"><span class="ic">{{icon:tuning-2-linear}}</span></span>
+                  </div>
+                  <div class="cards pad cards--cut">
+                    <article class="card">
+                      <span class="tile"><span class="ic">{{icon:palette-linear}}</span></span>
+                      <div>
+                        <h4>Лендинг под ключ</h4>
+                        <span class="who">Анна К. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,9</span> · 37 отзывов</span>
+                        <div class="price"><b>от 12 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>5 дней</span></div>
+                      </div>
+                      <span class="badge">Хит</span>
+                    </article>
+                    <article class="card">
+                      <span class="tile tile--ok"><span class="ic">{{icon:code-square-linear}}</span></span>
+                      <div>
+                        <h4>Магазин на Тильде</h4>
+                        <span class="who">Игорь М. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,8</span> · 21 отзыв</span>
+                        <div class="price"><b>от 28 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>10 дней</span></div>
+                      </div>
+                    </article>
+                    <article class="card">
+                      <span class="tile tile--warn"><span class="ic">{{icon:chat-round-dots-linear}}</span></span>
+                      <div>
+                        <h4>Telegram-бот с оплатой</h4>
+                        <span class="who">Дмитрий С. <span class="star"><span class="ic">{{icon:star-bold}}</span>5,0</span> · 12 отзывов</span>
+                        <div class="price"><b>от 15 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>7 дней</span></div>
+                      </div>
+                    </article>
+                    <article class="card">
+                      <span class="tile" style="background:#f1f1ea;color:var(--ink)"><span class="ic">{{icon:document-text-linear}}</span></span>
+                      <div>
+                        <h4>Тексты для сайта</h4>
+                        <span class="who">Ольга В. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,9</span> · 18 отзывов</span>
+                        <div class="price"><b>от 9 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>3 дня</span></div>
+                      </div>
+                    </article>
+                    <article class="card">
+                      <span class="tile" style="background:#edf1f8;color:#2c4a7c"><span class="ic">{{icon:bolt-linear}}</span></span>
+                      <div>
+                        <h4>Калькулятор на сайте</h4>
+                        <span class="who">Сергей П. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,7</span> · 9 отзывов</span>
+                        <div class="price"><b>от 18 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>6 дней</span></div>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="tabbar">
+                    <span class="tab"><span class="ic">{{icon:home-2-linear}}</span>Главная</span>
+                    <span class="tab tab--on"><span class="ic">{{icon:widget-5-linear}}</span>Каталог</span>
+                    <span class="tab"><span class="ic">{{icon:bag-4-linear}}</span>Заказы</span>
+                    <span class="tab"><span class="ic">{{icon:user-circle-linear}}</span>Профиль</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="callout callout--a"><span class="wire"></span><b>24</b> поле экрана</span>
+          <span class="callout callout--b"><b>16</b> радиус карточки<span class="wire"></span></span>
+          <span class="callout callout--c"><b>44</b> цель нажатия<span class="wire"></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="decisions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono">01 · Решения</span>
+          <h2>Что решает экран</h2>
+        </div>
+        <p>Каталог — первый экран, где человек тратит деньги. Поэтому здесь нет баннеров и рекомендаций: только поиск, срез по типу услуги и карточки с ценой и сроком.</p>
+      </div>
+      <div class="grid3">
+        <div class="block" data-reveal>
+          <span class="num">01</span>
+          <h3>Поиск первым в потоке</h3>
+          <p>Поле ввода стоит сразу под заголовком — человек не ищет раздел «поиск», а формулирует задачу. Чипы ниже дают быстрый срез по типу услуги без ухода на отдельный экран фильтров.</p>
+        </div>
+        <div class="block" data-reveal>
+          <span class="num">02</span>
+          <h3>Карточка отвечает за деньги</h3>
+          <p>В одной строке: что сделают, кто, рейтинг, цена и срок. Цена — «от», потому что фиксировать сумму без брифа нельзя. Кнопка нажатия — вся карточка, а не только заголовок.</p>
+        </div>
+        <div class="block" data-reveal>
+          <span class="num">03</span>
+          <h3>Состояния описаны заранее</h3>
+          <p>Загрузка, пустой результат, ошибка, нажатие и недоступный фильтр собраны отдельным блоком. Программисту не нужно додумывать поведение — он берёт готовые правила.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono">02 · Все экраны</span>
+          <h2>Четыре экрана в одной системе</h2>
+        </div>
+        <p>Каталог не живёт отдельно: те же сетка, типографика, карточки и таб-бар, что на главной, в заказах и профиле. Поэтому приложение не распадается на разные стили.</p>
+      </div>
+      <div class="strip">
+        <figure data-reveal>
+          <div class="phone phone--mini">
+            <div class="notch"></div>
+            <div class="frame">
+              <div class="sb"><span>9:41</span><span class="right"><span class="ic">{{icon:wi-fi-linear}}</span><span class="ic">{{icon:battery-charge-minimalistic-linear}}</span></span></div>
+              <div class="scr">
+                <div class="sh">
+                  <div class="grow">
+                    <span class="mono">Среда, 8 декабря</span>
+                    <h3>Здравствуйте,<br>Александр</h3>
+                  </div>
+                  <span class="icon-btn" aria-hidden="true"><span class="dot"></span><span class="ic">{{icon:bell-linear}}</span></span>
+                </div>
+                <div class="pad" style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+                  <div class="hero-card">
+                    <span class="arc"></span>
+                    <span class="mono">Стартовый блок</span>
+                    <h4>Слоган заказчика — две строки</h4>
+                    <p>Здесь встанет логотип и слоган из вашего брендбука.</p>
+                    <span class="btn-hero">Создать заказ <span class="ic" style="font-size:14px">{{icon:alt-arrow-right-linear}}</span></span>
+                  </div>
+                  <div class="quad">
+                    <a href="#screen"><span class="tile"><span class="ic">{{icon:palette-linear}}</span></span><span>Дизайн</span></a>
+                    <a href="#screen"><span class="tile tile--ok"><span class="ic">{{icon:code-square-linear}}</span></span><span>Сайты</span></a>
+                    <a href="#screen"><span class="tile tile--warn"><span class="ic">{{icon:chat-round-dots-linear}}</span></span><span>Боты</span></a>
+                    <a href="#screen"><span class="tile" style="background:#f1f1ea;color:var(--ink)"><span class="ic">{{icon:document-text-linear}}</span></span><span>Тексты</span></a>
+                  </div>
+                </div>
+                <div class="pad" style="margin-top:16px;display:flex;align-items:center;justify-content:space-between">
+                  <span class="mono" style="font-size:10px">Последние заказы</span>
+                  <span style="font-size:11px;font-weight:800;color:var(--accent)">Все</span>
+                </div>
+                <div class="list" style="margin-top:10px">
+                  <div class="cards pad">
+                    <div class="order">
+                      <div class="top"><span class="tile" style="width:34px;height:34px;border-radius:10px;font-size:17px"><span class="ic">{{icon:bag-4-linear}}</span></span><h4>Лендинг под ключ</h4><span class="st">В работе</span></div>
+                      <div class="m">№1042 · срок 5 дней</div>
+                      <div class="prog"><i style="width:68%"></i></div>
+                    </div>
+                    <div class="order">
+                      <div class="top"><span class="tile tile--warn" style="width:34px;height:34px;border-radius:10px;font-size:17px"><span class="ic">{{icon:chat-round-dots-linear}}</span></span><h4>Telegram-бот с оплатой</h4><span class="st">Черновик</span></div>
+                      <div class="m">№1043 · ждёт брифа</div>
+                      <div class="prog"><i class="acc" style="width:18%"></i></div>
+                    </div>
+                    <div class="order">
+                      <div class="top"><span class="tile tile--ok" style="width:34px;height:34px;border-radius:10px;font-size:17px"><span class="ic">{{icon:document-text-linear}}</span></span><h4>Тексты для сайта</h4><span class="st st--ok">Сдан</span></div>
+                      <div class="m">№1039 · закрыт</div>
+                      <div class="prog"><i style="width:100%"></i></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tabbar">
+                  <span class="tab tab--on"><span class="ic">{{icon:home-2-linear}}</span>Главная</span>
+                  <span class="tab"><span class="ic">{{icon:widget-5-linear}}</span>Каталог</span>
+                  <span class="tab"><span class="ic">{{icon:bag-4-linear}}</span>Заказы</span>
+                  <span class="tab"><span class="ic">{{icon:user-circle-linear}}</span>Профиль</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>01</b> Главная</figcaption>
+        </figure>
+
+        <figure data-reveal>
+          <div class="phone phone--mini">
+            <div class="notch"></div>
+            <div class="frame">
+              <div class="sb"><span>9:41</span><span class="right"><span class="ic">{{icon:wi-fi-linear}}</span><span class="ic">{{icon:battery-charge-minimalistic-linear}}</span></span></div>
+              <div class="scr">
+                <div class="sh">
+                  <div class="grow"><span class="mono">3 активных · 21 закрыт</span><h3>Заказы</h3></div>
+                  <span class="icon-btn" aria-hidden="true"><span class="ic">{{icon:tuning-2-linear}}</span></span>
+                </div>
+                <div class="pad" style="margin-top:16px">
+                  <div class="segment"><b>Активные</b><span>Завершённые</span></div>
+                </div>
+                <div class="list" style="margin-top:14px;gap:10px;padding-inline:24px">
+                  <div class="order">
+                    <div class="top"><span class="tile" style="width:34px;height:34px;border-radius:10px;font-size:17px"><span class="ic">{{icon:palette-linear}}</span></span><h4>Лендинг под ключ</h4><span class="st">В работе</span></div>
+                    <div class="m">№1042 · 5 дней</div>
+                    <div class="prog"><i style="width:68%"></i></div>
+                    <div class="foot"><span>68 % · обновлён сегодня</span><span class="ic" style="font-size:14px">{{icon:alt-arrow-right-linear}}</span></div>
+                  </div>
+                  <div class="order">
+                    <div class="top"><span class="tile tile--warn" style="width:34px;height:34px;border-radius:10px;font-size:17px"><span class="ic">{{icon:chat-round-dots-linear}}</span></span><h4>Telegram-бот</h4><span class="st">Черновик</span></div>
+                    <div class="m">№1043 · ждёт брифа</div>
+                    <div class="prog"><i class="acc" style="width:18%"></i></div>
+                    <div class="foot"><span>18 % · нужно ТЗ</span><span class="ic" style="font-size:14px">{{icon:alt-arrow-right-linear}}</span></div>
+                  </div>
+                  <div class="order">
+                    <div class="top"><span class="tile tile--ok" style="width:34px;height:34px;border-radius:10px;font-size:17px"><span class="ic">{{icon:document-text-linear}}</span></span><h4>Тексты для сайта</h4><span class="st st--ok">Сдан</span></div>
+                    <div class="m">№1039 · закрыт</div>
+                    <div class="prog"><i style="width:100%"></i></div>
+                    <div class="foot"><span>100 % · 4 декабря</span><span class="ic" style="font-size:14px">{{icon:alt-arrow-right-linear}}</span></div>
+                  </div>
+                  <div class="order">
+                    <div class="top"><span class="tile" style="width:34px;height:34px;border-radius:10px;font-size:17px;background:#edf1f8;color:#2c4a7c"><span class="ic">{{icon:bolt-linear}}</span></span><h4>Калькулятор на сайте</h4><span class="st">В работе</span></div>
+                    <div class="m">№1044 · 6 дней</div>
+                    <div class="prog"><i style="width:42%"></i></div>
+                    <div class="foot"><span>42 % · правки дизайна</span><span class="ic" style="font-size:14px">{{icon:alt-arrow-right-linear}}</span></div>
+                  </div>
+                  <div class="order">
+                    <div class="top"><span class="tile tile--ok" style="width:34px;height:34px;border-radius:10px;font-size:17px"><span class="ic">{{icon:code-square-linear}}</span></span><h4>Магазин на Тильде</h4><span class="st st--ok">Сдан</span></div>
+                    <div class="m">№1031 · закрыт</div>
+                    <div class="prog"><i style="width:100%"></i></div>
+                    <div class="foot"><span>100 % · 28 ноября</span><span class="ic" style="font-size:14px">{{icon:alt-arrow-right-linear}}</span></div>
+                  </div>
+                </div>
+                <div class="tabbar">
+                  <span class="tab"><span class="ic">{{icon:home-2-linear}}</span>Главная</span>
+                  <span class="tab"><span class="ic">{{icon:widget-5-linear}}</span>Каталог</span>
+                  <span class="tab tab--on"><span class="ic">{{icon:bag-4-linear}}</span>Заказы</span>
+                  <span class="tab"><span class="ic">{{icon:user-circle-linear}}</span>Профиль</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>02</b> Заказы</figcaption>
+        </figure>
+
+        <figure data-reveal>
+          <div class="phone phone--mini">
+            <div class="notch"></div>
+            <div class="frame">
+              <div class="sb"><span>9:41</span><span class="right"><span class="ic">{{icon:wi-fi-linear}}</span><span class="ic">{{icon:battery-charge-minimalistic-linear}}</span></span></div>
+              <div class="scr">
+                <div class="sh"><div class="grow"><span class="mono">Аккаунт</span><h3>Профиль</h3></div><span class="icon-btn" aria-hidden="true"><span class="ic">{{icon:tuning-2-linear}}</span></span></div>
+                <div class="pad" style="margin-top:16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0">
+                  <div class="stats">
+                    <div><b>24</b><span>заказа</span></div>
+                    <div><b>4,9</b><span>рейтинг</span></div>
+                    <div><b>6 лет</b><span>на сервисе</span></div>
+                  </div>
+                  <div class="verify"><span class="ic">{{icon:check-circle-linear}}</span>Телефон и почта подтверждены</div>
+                  <div class="rows" style="flex:1;min-height:0;overflow:hidden">
+                    <div class="row-item"><span class="ic ic--lead">{{icon:bell-linear}}</span>Уведомления<span class="v">Включены</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:bag-4-linear}}</span>Оплата и чеки<span class="v">Карта ·· 4417</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:shield-check-linear}}</span>Безопасность<span class="v">Код + Face ID</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:star-bold}}</span>Мои отзывы<span class="v">12</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:bolt-linear}}</span>Промокоды<span class="v">2 активных</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:chat-round-dots-linear}}</span>Поддержка<span class="v">Отвечаем за 2 мин</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:letter-linear}}</span>Язык<span class="v">Русский</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:document-text-linear}}</span>О приложении<span class="v">Версия 1.4</span><span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                    <div class="row-item"><span class="ic ic--lead">{{icon:user-circle-linear}}</span>Выйти из аккаунта<span class="ic chev">{{icon:alt-arrow-right-linear}}</span></div>
+                  </div>
+                  <span class="mono" style="font-size:9px;letter-spacing:.1em;text-align:center;flex:none">Сборка 812 · 8 декабря</span>
+                </div>
+                <div class="tabbar">
+                  <span class="tab"><span class="ic">{{icon:home-2-linear}}</span>Главная</span>
+                  <span class="tab"><span class="ic">{{icon:widget-5-linear}}</span>Каталог</span>
+                  <span class="tab"><span class="ic">{{icon:bag-4-linear}}</span>Заказы</span>
+                  <span class="tab tab--on"><span class="ic">{{icon:user-circle-linear}}</span>Профиль</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>03</b> Профиль</figcaption>
+        </figure>
+
+        <figure data-reveal>
+          <div class="phone phone--mini">
+            <div class="notch"></div>
+            <div class="frame">
+              <div class="sb"><span>9:41</span><span class="right"><span class="ic">{{icon:wi-fi-linear}}</span><span class="ic">{{icon:battery-charge-minimalistic-linear}}</span></span></div>
+              <div class="scr">
+                <div class="sh">
+                  <div class="grow"><span class="mono">Каталог · 128 исполнителей</span><h3>Что нужно сделать?</h3></div>
+                  <span class="icon-btn" aria-hidden="true"><span class="dot"></span><span class="ic">{{icon:bell-linear}}</span></span>
+                </div>
+                <div class="pad" style="margin-top:14px">
+                  <div class="search"><span class="ic">{{icon:magnifer-linear}}</span>Лендинг, бот, тексты…<span class="kbd">⌘K</span></div>
+                </div>
+                <div class="pad" style="margin-top:10px">
+                  <div class="chips">
+                    <span class="chip chip--on">Все <span class="n">128</span></span>
+                    <span class="chip">Дизайн <span class="n">41</span></span>
+                    <span class="chip">Сайты <span class="n">36</span></span>
+                    <span class="chip">Боты <span class="n">22</span></span>
+                  </div>
+                </div>
+                <div class="cards pad cards--cut" style="margin-top:12px">
+                  <article class="card">
+                    <span class="tile"><span class="ic">{{icon:palette-linear}}</span></span>
+                    <div>
+                      <h4>Лендинг под ключ</h4>
+                      <span class="who">Анна К. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,9</span> · 37 отзывов</span>
+                      <div class="price"><b>от 12 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>5 дней</span></div>
+                    </div>
+                    <span class="badge">Хит</span>
+                  </article>
+                  <article class="card">
+                    <span class="tile tile--ok"><span class="ic">{{icon:code-square-linear}}</span></span>
+                    <div>
+                      <h4>Магазин на Тильде</h4>
+                      <span class="who">Игорь М. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,8</span> · 21 отзыв</span>
+                      <div class="price"><b>от 28 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>10 дней</span></div>
+                    </div>
+                  </article>
+                  <article class="card">
+                    <span class="tile tile--warn"><span class="ic">{{icon:chat-round-dots-linear}}</span></span>
+                    <div>
+                      <h4>Telegram-бот с оплатой</h4>
+                      <span class="who">Дмитрий С. <span class="star"><span class="ic">{{icon:star-bold}}</span>5,0</span> · 12 отзывов</span>
+                      <div class="price"><b>от 15 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>7 дней</span></div>
+                    </div>
+                  </article>
+                  <article class="card">
+                    <span class="tile" style="background:#f1f1ea;color:var(--ink)"><span class="ic">{{icon:document-text-linear}}</span></span>
+                    <div>
+                      <h4>Тексты для сайта</h4>
+                      <span class="who">Ольга В. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,9</span> · 18 отзывов</span>
+                      <div class="price"><b>от 9 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>3 дня</span></div>
+                    </div>
+                  </article>
+                  <article class="card">
+                    <span class="tile" style="background:#edf1f8;color:#2c4a7c"><span class="ic">{{icon:bolt-linear}}</span></span>
+                    <div>
+                      <h4>Калькулятор на сайте</h4>
+                      <span class="who">Сергей П. <span class="star"><span class="ic">{{icon:star-bold}}</span>4,7</span> · 9 отзывов</span>
+                      <div class="price"><b>от 18 000 ₽</b><span class="t">·</span><span class="t"><span class="ic">{{icon:clock-circle-linear}}</span>6 дней</span></div>
+                    </div>
+                  </article>
+                </div>
+                <div class="tabbar">
+                  <span class="tab"><span class="ic">{{icon:home-2-linear}}</span>Главная</span>
+                  <span class="tab tab--on"><span class="ic">{{icon:widget-5-linear}}</span>Каталог</span>
+                  <span class="tab"><span class="ic">{{icon:bag-4-linear}}</span>Заказы</span>
+                  <span class="tab"><span class="ic">{{icon:user-circle-linear}}</span>Профиль</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>04</b> Каталог <span class="new">новый</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="system">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono">03 · Система</span>
+          <h2>Токены, шрифт, шаг</h2>
+        </div>
+        <p>Всё, что можно назвать числом, названо: цвета, размеры, радиусы, тайминги. Программисту не придётся угадывать по картинке.</p>
+      </div>
+      <div class="sys">
+        <div class="panel" data-reveal>
+          <h3>Цвет</h3>
+          <div class="sw"><i style="background:#11151b"></i><span>Чернила — текст, активные элементы</span><code>#11151B</code></div>
+          <div class="sw"><i style="background:#fbfbf7;border:1px solid #dbdbd2"></i><span>Бумага — фон экранов</span><code>#FBFBF7</code></div>
+          <div class="sw"><i style="background:#2b4bf2"></i><span>Акцент — действие, фокус</span><code>#2B4BF2</code></div>
+          <div class="sw"><i style="background:#6b7078"></i><span>Вторичный текст</span><code>#6B7078</code></div>
+          <div class="sw"><i style="background:#dbdbd2"></i><span>Линия, разделитель</span><code>#DBDBD2</code></div>
+          <div class="sw"><i style="background:#fdf1dc"></i><span>Метка «Хит»</span><code>#FDF1DC</code></div>
+          <div class="sw"><i style="background:#eaf5ee"></i><span>Успех, подтверждение</span><code>#EAF5EE</code></div>
+        </div>
+        <div class="panel" data-reveal>
+          <h3>Типографика</h3>
+          <div class="ts"><span style="font-size:26px;line-height:1">Каталог</span><small>H1 · 26/29 · 800</small></div>
+          <div class="ts"><span style="font-size:20px;line-height:1">Приветствие</span><small>H2 · 20/24 · 800</small></div>
+          <div class="ts"><span style="font-size:14px">Заголовок карточки</span><small>H4 · 14/18 · 800</small></div>
+          <div class="ts"><span style="font-size:13px;font-weight:500">Цена и срок</span><small>Body · 13/18 · 500</small></div>
+          <div class="ts"><span style="font-size:11.5px;color:var(--muted);font-weight:600">Исполнитель · 37 отзывов</span><small>Caption · 11,5/16 · 600</small></div>
+          <div class="ts"><span style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase">Раздел · метка</span><small>Mono · 10 · .1em</small></div>
+          <div class="ts" style="border-top:0"><span style="font-family:var(--mono);font-size:11px">1 234 567 ₽</span><small>табличные цифры</small></div>
+        </div>
+        <div class="panel" data-reveal>
+          <h3>Сетка и движение</h3>
+          <div class="spec-row"><span>Поле экрана</span><b>24 px</b></div>
+          <div class="spec-row"><span>Вертикальный шаг</span><b>8 px</b></div>
+          <div class="spec-row"><span>Радиусы</span><b>10 / 14 / 18 / 999</b></div>
+          <div class="spec-row"><span>Цель нажатия</span><b>min 44 × 44</b></div>
+          <div class="spec-row"><span>Таб-бар</span><b>78 px + safe area</b></div>
+          <div class="spec-row"><span>Появление</span><b>480 ms · ease-out</b></div>
+          <div class="spec-row"><span>Нажатие</span><b>120 ms · scale .985</b></div>
+          <div class="spec-row"><span>Смена экрана</span><b>280 ms · сдвиг 16 px</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="states">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono">04 · Состояния</span>
+          <h2>Как ведут себя элементы</h2>
+        </div>
+        <p>Живые примеры, а не картинки: наведите курсор, нажмите Tab, посмотрите, как выглядит недоступное и пустое. Кнопки в примерах показывают состояния — действий не выполняют.</p>
+      </div>
+      <div class="states">
+        <div class="panel" data-reveal>
+          <h3>Кнопки</h3>
+          <div class="demo">
+            <div class="row-btns">
+              <button class="btn-s btn-s--p" type="button">Создать заказ</button>
+              <button class="btn-s btn-s--g" type="button">Отмена</button>
+              <button class="btn-s btn-s--d" type="button" disabled>Недоступно</button>
+            </div>
+            <p class="note">Обычное, наведение, фокус с клавиатуры, нажатие (−2 px), недоступное. Высота 40–48 px, радиус 10–12.</p>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal>
+          <h3>Поле поиска</h3>
+          <div class="demo">
+            <div class="field"><span class="ic">{{icon:magnifer-linear}}</span>Что нужно сделать?</div>
+            <div class="field field--focus"><span class="ic">{{icon:magnifer-linear}}</span>лендинг|</div>
+            <div class="field field--fill"><span class="ic">{{icon:magnifer-linear}}</span>телеграм-бот<span style="margin-left:auto" class="ic">{{icon:close-circle-linear}}</span></div>
+            <div class="field field--err"><span class="ic">{{icon:magnifer-linear}}</span>л</div>
+            <div class="err"><span class="ic">{{icon:close-circle-linear}}</span>Введите минимум 2 символа</div>
+            <p class="note">Фокус — рамка акцента и мягкое свечение. Ошибка — красная рамка и текст под полем, но не плашка поверх.</p>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal>
+          <h3>Чипы фильтров</h3>
+          <div class="demo">
+            <div class="chipset">
+              <span class="chip-s chip-s--on">Все</span>
+              <span class="chip-s">Дизайн</span>
+              <span class="chip-s chip-s--d">Видео</span>
+            </div>
+            <p class="note">Выбранный — заливка чернилами. Недоступный фильтр не прячем: он показывает, что направление есть, но пока без исполнителей.</p>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal>
+          <h3>Карточка</h3>
+          <div class="demo">
+            <div class="mini-card">
+              <span class="tile"><span class="ic">{{icon:palette-linear}}</span></span>
+              <div><h4>Лендинг под ключ</h4><p>от 12 000 ₽ · 5 дней</p></div>
+            </div>
+            <div class="mini-card mini-card--press">
+              <span class="tile tile--ok"><span class="ic">{{icon:code-square-linear}}</span></span>
+              <div><h4>Магазин на Тильде</h4><p>от 28 000 ₽ · 10 дней</p></div>
+            </div>
+            <p class="note">Нажатие — уменьшение до 0,985 без тени и «прыжка». Переход — 280 ms.</p>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal>
+          <h3>Загрузка</h3>
+          <div class="demo">
+            <div class="skel">
+              <div class="b b1"></div>
+              <div><div class="b b2"></div><div class="b b3"></div></div>
+            </div>
+            <div class="skel">
+              <div class="b b1"></div>
+              <div><div class="b b2" style="width:56%"></div><div class="b b3" style="width:34%"></div></div>
+            </div>
+            <p class="note">Скелетон повторяет сетку карточки, поэтому список не «дёргается» при появлении данных. Без бегущего блика.</p>
+          </div>
+        </div>
+
+        <div class="panel" data-reveal>
+          <h3>Пусто и переключение</h3>
+          <div class="demo">
+            <div class="empty">
+              <span class="ic">{{icon:magnifer-linear}}</span>
+              <h4>Ничего не нашлось</h4>
+              <p>Попробуйте другой запрос или сбросьте фильтр.</p>
+              <button class="btn-s btn-s--p" type="button" style="margin-top:2px">Сбросить фильтры</button>
+            </div>
+            <div class="seg"><b>Активные</b><span>Завершённые</span></div>
+            <p class="note">Пустой результат объясняет, что делать дальше. Переключатель — сегмент с белой «таблеткой».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="handoff">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="mono">05 · Передача</span>
+          <h2>Что уйдёт программисту</h2>
+        </div>
+        <p>Заказ звучит как «нарисовать, сверстать и передать программисту» — поэтому передача описана отдельным пунктом, а не «пришлю как-нибудь».</p>
+      </div>
+      <div class="hand">
+        <div class="panel" data-reveal>
+          <h3>Состав работы</h3>
+          <ul class="list">
+            <li><span class="ic">{{icon:check-circle-linear}}</span><span>Все экраны в одном файле, слои по сетке 8 pt, именованы по разделам.</span></li>
+            <li><span class="ic">{{icon:check-circle-linear}}</span><span>Токены цвета, типографики, радиусов и отступов — отдельной страницей.</span></li>
+            <li><span class="ic">{{icon:check-circle-linear}}</span><span>Состояния: обычное, нажатие, фокус, загрузка, пусто, ошибка, недоступно.</span></li>
+            <li><span class="ic">{{icon:check-circle-linear}}</span><span>Две ширины: 390 и 360 px, безопасные зоны сверху и снизу.</span></li>
+            <li><span class="ic">{{icon:check-circle-linear}}</span><span>Иконки Solar 24 px, единый штрих 1,5 — без смеси стилей.</span></li>
+            <li><span class="ic">{{icon:check-circle-linear}}</span><span>Спецификация отступов и поведения переходов текстом, а не «на глаз».</span></li>
+            <li><span class="ic">{{icon:check-circle-linear}}</span><span>Экспорт ассетов в нужных плотностях, если программист собирает без Figma.</span></li>
+          </ul>
+        </div>
+        <div class="limits" data-reveal>
+          <h3>Что это и чего здесь нет</h3>
+          <p><b>Это концепт-демо</b>, а не финальный макет: показывает подход, систему и уровень детализации.</p>
+          <p>Имена, суммы, рейтинги и заказы — <b>демонстрационные</b>. Логотип и слоган — <b>заглушки</b> под ваши файлы.</p>
+          <p>Фото исполнителей в карточках намеренно не подставлены: в рабочем макете будут ваши реальные аватары, а не сгенерированные лица.</p>
+          <p>Нужны от вас: логотип в SVG, слоган, бренд-цвет, текущие экраны или ТЗ и платформа — iOS, Android или кросс-платформа.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p>Демо к заказу Kwork №3273542 · «Доработать дизайн мобильного приложения». Собрано 8 декабря 2026. Страница и экраны — концепт; коммерческое использование макета начинается после согласования.</p>
+      <p style="margin-top:10px">Иконки: Solar (480 Design), CC BY 4.0, через Iconify. Шрифты: Manrope и JetBrains Mono, SIL OFL, Google Fonts. Движение: GSAP + ScrollTrigger, плавный скролл — Lenis. Three.js не используется: этому экрану не нужна глубина и шейдеры.</p>
+    </div>
+    <div class="sig">
+      Экран 04 · Каталог<br>
+      390 × 844 · 8 pt<br>
+      Концепт-демо
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
